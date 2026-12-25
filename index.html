@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<title>Blind Feel · 手感盲测</title></head>
+<body><main>
+<header><div><span class="kicker">Blind Feel / response lab</span><h1>凭手感，选一版</h1></div><p id="context" class="sub">参数先藏起来。每轮追两次相同的目标，分别选出更好操作和看起来更顺的一版。</p></header>
+<div id="studio" class="grid">
+<section class="card stack console">
+<div class="row"><span class="tag" id="trialTitle">练习区 / 即时响应</span><span id="step">拖到绿色区间</span></div>
+<svg id="dial" viewBox="0 0 360 318" role="img" aria-label="旋钮位置和目标区间，可在表盘上水平拖动"></svg>
+<div class="hold"><i id="progress"></i></div>
+<label class="controller"><input id="control" type="range" min="0" max="100" value="50" step=".1" aria-label="位置指令"><span class="row"><span>0</span><span>拖动滑杆或在表盘横拖 · 方向键微调</span><span>100</span></span></label>
+</section>
+<section id="setup" class="card stack">
+<div><h2>比较两种响应</h2><p class="sub">数字越大，平滑越强。0 ms 直接跟随。可先用练习区熟悉操作。</p></div>
+<div class="settings">
+<label>版本 A / ms<input type="number" id="tauA" value="20" step="1" min="0" max="300"></label>
+<label>版本 B / ms<input type="number" id="tauB" value="110" step="1" min="0" max="300"></label></div>
+<label>实验长度<select id="rounds"><option value="6">6 轮 · 4 组异参 + 2 组对照</option>
+<option value="10" selected>10 轮 · 8 组异参 + 2 组对照</option>
+<option value="12">12 轮 · 8 组异参 + 4 组对照</option>
+<option value="20">20 轮 · 16 组异参 + 4 组对照</option></select></label>
+<p class="sub">每个目标需停稳 200 ms。两次体验后再投票。完成前隐藏参数，离开当前标签页会中止这一轮。</p>
+<p id="error" class="warning" role="alert"></p>
+<button id="begin" class="primary">开始盲测 →</button><button id="back" hidden>返回上次报告</button><button id="demo">看看合成报告</button>
+</section>
+<section id="trialPanel" class="card stack" hidden>
+<div class="row"><h2 id="round"></h2><button id="quit">结束并清空</button></div>
+<div id="route" class="settings"></div>
+<p id="guide" role="status"></p>
+<button id="ready" class="primary"></button>
+<div id="vote" class="stack" hidden>
+<fieldset><legend>哪版更好操作？</legend><div class="actions" id="feel"></div></fieldset>
+<fieldset><legend>哪版看起来更顺？</legend><div class="actions" id="looks"></div></fieldset>
+<button class="primary" id="submit" disabled>记录选择</button>
+</div>
+<button id="retry">重做本轮</button>
+<div id="exitBox" class="stack" hidden><p>清空本次实验的全部未导出记录？</p><div class="actions">
+<button id="confirmExit">确认清空</button><button id="resume">继续实验</button></div></div>
+</section>
+</div>
+<div id="report" class="stack" hidden>
+<section class="card stack">
+<div class="row"><span id="kind" class="tag"></span><button id="again">返回设置</button></div>
+<h2 id="headline"></h2><p id="overview"></p>
+<div class="overflow"><table><thead><tr><th>版本</th><th>操作票</th><th>视觉票</th><th>平均总时长</th><th>平均首次入区</th><th>平均过冲</th><th>长帧场次</th></tr></thead>
+<tbody id="rows"></tbody></table></div>
+<p class="sub">表格只计异参轮。总时长包括两次停稳，首次入区按每个目标平均。过冲按越过远边界的次数统计。相邻显示帧间隔超过 50 ms 记为长帧。</p>
+<p id="audit" class="flag"></p><p class="sub" id="discards"></p>
+</section>
+<section class="card stack">
+<div class="row"><h2>回看每一次操作</h2><div class="actions"><select id="which" aria-label="回看轮次"></select><select id="whichSide" aria-label="回看哪一侧"><option value="left">左版</option><option value="right">右版</option></select></div></div>
+<p id="detail" class="sub"></p>
+<div class="chart"><svg id="graph" role="img" aria-label="控制输入、旋钮输出与目标区域的时间关系"></svg></div>
+<div class="row"><div class="actions"><span class="violet">━ 输入</span><span class="peach">━ 输出</span><span class="green">▰ 目标带</span></div><p id="duration" class="sub"></p></div>
+</section>
+<div class="row"><p class="sub">本页不永久保存。离开前可下载轨迹和参数。</p>
+<div class="actions"><button id="csv">轮次 CSV</button><button class="primary" id="json">完整记录 JSON</button></div></div>
+</div>
+<footer>只比较这次会话的手感。设备、刷新率、输入方式和顺序都可能影响结果。完成后再看报告，明天用同一设备重测一轮。</footer>
+</main>
+<script src="protocol.js"></script><script src="dial.js"></script><script src="report.js"></script><script src="app.js"></script>
+</body></html>
