@@ -1,5 +1,7 @@
 # Blind Feel
 
+After downloading and extracting the repository, open the [new workspace](studio/index.html) in your browser. Try setting B in practice mode, then start a blind trial. The [original interface](index.html) and [architecture diagram](studio/architecture.html) also open locally.
+
 A local, single-person blind comparison of two control smoothing settings. Compare pointing performance and perceived smoothness separately, then inspect the input and display traces. Useful for HMI prototypes, knob tuning and interaction design workshops.
 
 ![blind-feel in the browser](docs/preview.jpg)
